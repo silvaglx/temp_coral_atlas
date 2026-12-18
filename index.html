@@ -23,9 +23,12 @@
       <button id="mode-in" role="radio" aria-checked="false">Larvae coming from</button>
     </div>
 
-    <div id="info">
-      <p class="hint">Hover over a site to preview its links.<br>Click to select it.</p>
+    <div class="seg" role="radiogroup" aria-label="Areas shown">
+      <button id="show-coral" class="on" role="radio" aria-checked="true">Coral sites</button>
+      <button id="show-all" role="radio" aria-checked="false">+ Shallow areas</button>
     </div>
+
+    <div id="info"></div>
 
     <div class="legend">
       <div class="legend-title">Sites</div>
@@ -39,7 +42,8 @@
       <summary>About</summary>
       <p>Each line is the mean probability that a larva released from one site settles at another,
         averaged over 33 yearly spawning simulations (1988–2020). Lines bend clockwise from source to
-        destination. Self‑recruitment is shown as a ring around the selected site.</p>
+        destination. Self‑recruitment is shown as a ring around the selected site. Shallow areas are seafloor
+        cells shallower than 30 m with no coral record, where larvae could potentially settle.</p>
     </details>
     </div>
   </aside>

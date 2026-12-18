@@ -32,6 +32,7 @@ html, body { margin: 0; height: 100%; }
   padding: 12px 14px; font-size: 13px;
 }
 
+.seg + .seg { margin-top: 6px; }
 .seg { display: flex; background: #f0eff4; border-radius: 8px; padding: 3px; gap: 3px; }
 .seg button {
   flex: 1; border: 0; background: transparent; padding: 6px 4px; border-radius: 6px;
@@ -39,7 +40,8 @@ html, body { margin: 0; height: 100%; }
 }
 .seg button.on { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 
-#info { margin: 12px 0 6px; min-height: 64px; }
+#info { margin: 12px 0 6px; }
+#info:empty { margin: 0; }
 .hint { color: var(--muted); line-height: 1.5; margin: 6px 0; }
 .site-head { display: flex; align-items: center; gap: 8px; }
 .site-head h2 { font-size: 15px; margin: 0; }
