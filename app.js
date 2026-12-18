@@ -2,10 +2,10 @@
 // Data: data/sites.geojson (site points) and data/links.json (mean yearly probabilities).
 
 const SPECIES = {
-  pruinosa:      { label: '<i>A. pruinosa</i>',               color: '#25abd8', r: 6 },
-  solitaryensis: { label: '<i>A. solitaryensis</i> s.c.',     color: '#da581c', r: 6 },
-  both:          { label: 'Both species',                      color: '#dc267f', r: 6 },
-  neither:       { label: 'Other coral sites',                 color: '#ffffff', r: 4.5 },
+  pruinosa:      { label: '<i>A. pruinosa</i> is present',              color: '#25abd8', r: 7 },
+  solitaryensis: { label: '<i>A. solitaryensis</i> complex is present', color: '#da581c', r: 7 },
+  both:          { label: 'Both species are present',                    color: '#dc267f', r: 7 },
+  neither:       { label: 'Only other coral species are present',        color: '#ffffff', r: 5.5 },
 };
 const DRAW_ORDER = ['neither', 'solitaryensis', 'pruinosa', 'both']; // targeted species on top
 
@@ -30,6 +30,27 @@ function fmtP(p) {
   return `${m.toFixed(1)} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
 }
 const tick = e => `10${String(e).split('').map(c => SUP[c]).join('')}`;
+
+// ---------- hexagon marker (a CircleMarker drawn as a pointy-top hexagon on the canvas) ----------
+L.Canvas.include({
+  _updateHex(layer) {
+    if (!this._drawing || layer._empty()) return;
+    const p = layer._point, r = layer._radius, ctx = this._ctx;
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI / 180 * (60 * i - 90);
+      ctx[i ? 'lineTo' : 'moveTo'](p.x + r * Math.cos(a), p.y + r * Math.sin(a));
+    }
+    ctx.closePath();
+    this._fillStroke(ctx, layer);
+  },
+});
+L.HexMarker = L.CircleMarker.extend({ _updatePath() { this._renderer._updateHex(this); } });
+const hex = (ll, o) => new L.HexMarker(ll, o);
+const hexIcon = (color, size = 14) =>
+  `<svg class="hex" width="${size}" height="${size}" viewBox="-10 -10 20 20"><polygon points="${
+    [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 180 * (60 * i - 90); return `${(9 * Math.cos(a)).toFixed(2)},${(9 * Math.sin(a)).toFixed(2)}`; }).join(' ')
+  }" fill="${color}" stroke="#2b2b2b" stroke-width="1.6"/></svg>`;
 
 // ---------- map ----------
 const map = L.map('map', {
@@ -93,7 +114,7 @@ function init(geo, lk) {
   // keep sites clear of the side panel (desktop) or bottom panel (phone)
   const phone = window.innerWidth <= 640;
   map.fitBounds(bounds, phone
-    ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, window.innerHeight * 0.45 + 20] }
+    ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, 80] }
     : { paddingTopLeft: [30, 90], paddingBottomRight: [320, 30] });
 
   const fromHash = parseInt((location.hash.match(/site=(\d+)/) || [])[1]);
@@ -102,7 +123,7 @@ function init(geo, lk) {
 
 function addMarker(s) {
   const sp = SPECIES[s.sp];
-  const m = L.circleMarker(s.ll, {
+  const m = hex(s.ll, {
     radius: sp.r, color: '#2b2b2b', weight: 1.2, fillColor: sp.color, fillOpacity: 1, bubblingMouseEvents: false,
   }).addTo(siteLayer);
   m.bindTooltip(`Site ${s.id} · ${sp.label}`, { direction: 'top', offset: [0, -6] });
@@ -114,6 +135,7 @@ function addMarker(s) {
 
 function select(id) {
   state.selected = id;
+  updateToggle(id);
   history.replaceState(null, '', id == null ? location.pathname : `#site=${id}`);
   render();
 }
@@ -154,7 +176,7 @@ function render() {
 
   if (self) {
     const t = t01(self.p);
-    L.circleMarker(SITES[id].ll, { radius: 11, color: rampColor(t), weight: 1.5 + 3 * t, fill: false, bubblingMouseEvents: false })
+    hex(SITES[id].ll, { radius: 13, color: rampColor(t), weight: 1.5 + 3 * t, fill: false, bubblingMouseEvents: false })
       .bindTooltip(`Self-recruitment · <b>${fmtP(self.p)}</b>`, { sticky: true })
       .addTo(linkLayer);
   }
@@ -187,7 +209,7 @@ function showInfo(id, links, self) {
   const top = links.slice().reverse().slice(0, 6);
   const maxP = top.length ? top[0].p : 1;
   info.innerHTML = `
-    <div class="site-head"><span class="dot" style="background:${sp.color}"></span><h2>Site ${id}</h2></div>
+    <div class="site-head">${hexIcon(sp.color, 16)}<h2>Site ${id}</h2></div>
     <div class="sub">${sp.label} · ${s.ll.lat.toFixed(2)}°N, ${s.ll.lng.toFixed(2)}°E</div>
     <dl class="stats">
       <dt>${out ? 'Destination' : 'Source'} sites</dt><dd>${links.length}</dd>
@@ -197,7 +219,7 @@ function showInfo(id, links, self) {
     ${top.length ? `<div class="top-title">Strongest ${out ? 'destinations' : 'sources'}</div>
     <ul class="top">${top.map(l => {
       const k = out ? l.d : l.s;
-      return `<li data-id="${k}"><span class="dot" style="background:${SPECIES[SITES[k].sp].color}"></span>
+      return `<li data-id="${k}">${hexIcon(SPECIES[SITES[k].sp].color, 13)}
         Site ${k}<span class="bar" style="width:${Math.max(4, 60 * l.p / maxP)}px"></span>
         <span class="v">${fmtP(l.p)}</span></li>`;
     }).join('')}</ul>` : `<p class="hint">No ${out ? 'outgoing' : 'incoming'} links to other coral sites.</p>`}
@@ -210,9 +232,22 @@ function showInfo(id, links, self) {
 
 function buildLegend() {
   document.getElementById('site-legend').innerHTML = ['pruinosa', 'solitaryensis', 'both', 'neither'].map(k =>
-    `<li><span class="dot" style="background:${SPECIES[k].color}"></span>${SPECIES[k].label}</li>`).join('');
+    `<li>${hexIcon(SPECIES[k].color)}${SPECIES[k].label}</li>`).join('');
   document.getElementById('ramp').style.background = `linear-gradient(to right, ${RAMP.join(',')})`;
   const ticks = [];
   for (let e = LOG_MIN; e <= LOG_MAX; e++) ticks.push(`<span>${e === LOG_MIN ? '≤ ' : ''}${tick(e)}</span>`);
   document.getElementById('ramp-ticks').innerHTML = ticks.join('');
 }
+
+// ---------- phone: panel collapses to a slim bar ----------
+const panel = document.getElementById('panel');
+const toggle = document.getElementById('panel-toggle');
+if (window.innerWidth <= 640) panel.classList.add('collapsed');
+function updateToggle(id) {
+  const open = !panel.classList.contains('collapsed');
+  const what = id == null ? 'Legend & details' : `Site ${id} · details`;
+  toggle.innerHTML = `<span>${what}</span><span class="chev">${open ? '▾' : '▴'}</span>`;
+  toggle.setAttribute('aria-expanded', open);
+}
+toggle.onclick = () => { panel.classList.toggle('collapsed'); updateToggle(state.selected); };
+updateToggle(null);

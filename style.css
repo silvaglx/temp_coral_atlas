@@ -44,6 +44,7 @@ html, body { margin: 0; height: 100%; }
 .site-head { display: flex; align-items: center; gap: 8px; }
 .site-head h2 { font-size: 15px; margin: 0; }
 .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #333; flex: none; }
+.hex { flex: none; display: block; }
 .sub { color: var(--muted); margin: 2px 0 8px; }
 .stats { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 6px 0 10px; }
 .stats dt { color: var(--muted); }
@@ -72,8 +73,18 @@ html, body { margin: 0; height: 100%; }
 
 .leaflet-tooltip { font: 12.5px system-ui, sans-serif; }
 
+#panel-toggle { display: none; }
+
 @media (max-width: 640px) {
   #title { left: 52px; right: 12px; max-width: none; }
   #title h1 { font-size: 14px; }
-  #panel { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-height: 45%; }
+  #panel { top: auto; bottom: 22px; left: 12px; right: 12px; width: auto; max-height: 55%; padding: 0; }
+  #panel-toggle {
+    display: flex; justify-content: space-between; align-items: center; width: 100%;
+    border: 0; background: none; font: inherit; font-weight: 600; font-size: 14px;
+    padding: 12px 14px; cursor: pointer; color: var(--text);
+  }
+  #panel-body { padding: 0 14px 12px; }
+  #panel.collapsed #panel-body { display: none; }
+  .chev { color: var(--muted); }
 }

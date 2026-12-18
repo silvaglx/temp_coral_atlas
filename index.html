@@ -16,6 +16,8 @@
   </header>
 
   <aside class="card" id="panel">
+    <button id="panel-toggle" aria-controls="panel-body"></button>
+    <div id="panel-body">
     <div class="seg" role="radiogroup" aria-label="Link direction">
       <button id="mode-out" class="on" role="radio" aria-checked="true">Larvae going to</button>
       <button id="mode-in" role="radio" aria-checked="false">Larvae coming from</button>
@@ -39,6 +41,7 @@
         averaged over 33 yearly spawning simulations (1988–2020). Lines bend clockwise from source to
         destination. Self‑recruitment is shown as a ring around the selected site.</p>
     </details>
+    </div>
   </aside>
 
   <script src="lib/leaflet/leaflet.js"></script>
