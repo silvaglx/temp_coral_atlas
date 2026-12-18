@@ -8,6 +8,7 @@
   color: var(--text);
 }
 html, body { margin: 0; height: 100%; }
+[hidden] { display: none !important; }
 #map { position: absolute; inset: 0; background: #f2f1ee; }
 /* grey, slightly faded basemap so sites and links stand out */
 .basemap { filter: grayscale(1) brightness(1.06) contrast(0.85); }
@@ -41,7 +42,7 @@ html, body { margin: 0; height: 100%; }
 
 /* on/off switch */
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: 10px; font-weight: 600; cursor: pointer; user-select: none; }
+  margin-top: 10px; font-size: 14.5px; font-weight: 600; cursor: pointer; user-select: none; }
 .switch-row input { position: absolute; opacity: 0; pointer-events: none; }
 .switch { position: relative; width: 40px; height: 22px; flex: none; border-radius: 11px;
   background: #c9c9cf; transition: background .15s; }
