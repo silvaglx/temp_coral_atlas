@@ -41,9 +41,11 @@ const map = L.map('map', {
   maxBoundsViscosity: 0.8,
 }).setView([33.5, 134], 6);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  subdomains: 'abcd', maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+// OpenStreetMap standard tiles (no API key needed), shown in grey via CSS (.basemap in style.css)
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  className: 'basemap',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 
 const linkLayer = L.layerGroup().addTo(map);

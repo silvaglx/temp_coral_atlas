@@ -9,6 +9,8 @@
 }
 html, body { margin: 0; height: 100%; }
 #map { position: absolute; inset: 0; background: #f2f1ee; }
+/* grey, slightly faded basemap so sites and links stand out */
+.basemap { filter: grayscale(1) brightness(1.06) contrast(0.85); }
 
 .card {
   position: absolute; z-index: 1000;
