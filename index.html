@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coral larval connectivity · Japan</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <header class="card" id="title">
+    <h1>Simulated coral larval connectivity</h1>
+    <p>Temperate coral sites along the coast of Japan · <span class="wip">work in progress</span></p>
+  </header>
+
+  <aside class="card" id="panel">
+    <div class="seg" role="radiogroup" aria-label="Link direction">
+      <button id="mode-out" class="on" role="radio" aria-checked="true">Larvae going to</button>
+      <button id="mode-in" role="radio" aria-checked="false">Larvae coming from</button>
+    </div>
+
+    <div id="info">
+      <p class="hint">Hover over a site to preview its links.<br>Click to select it.</p>
+    </div>
+
+    <div class="legend">
+      <div class="legend-title">Sites</div>
+      <ul id="site-legend"></ul>
+      <div class="legend-title">Connectivity probability <span class="muted">(mean, 1988–2020)</span></div>
+      <div id="ramp"></div>
+      <div id="ramp-ticks"></div>
+    </div>
+
+    <details id="about">
+      <summary>About</summary>
+      <p>Each line is the mean probability that a larva released from one site settles at another,
+        averaged over 33 yearly spawning simulations (1988–2020). Lines bend clockwise from source to
+        destination. Self‑recruitment is shown as a ring around the selected site.</p>
+    </details>
+  </aside>
+
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
