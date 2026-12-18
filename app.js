@@ -201,9 +201,10 @@ function setMode(mode, draw = true) {
 document.getElementById('mode-out').onclick = () => setMode('out');
 document.getElementById('mode-in').onclick = () => setMode('in');
 
+const onlyCoral = document.getElementById('only-coral');
 function setShowCells(on) {
   state.showCells = on;
-  segOn('show', ['coral', 'all'], on ? 'all' : 'coral');
+  onlyCoral.checked = !on;
   document.getElementById('cell-legend').hidden = !on;
   if (!on) {
     cellLayer.clearLayers();
@@ -217,8 +218,7 @@ function setShowCells(on) {
     render();
   });
 }
-document.getElementById('show-coral').onclick = () => setShowCells(false);
-document.getElementById('show-all').onclick = () => setShowCells(true);
+onlyCoral.onchange = () => setShowCells(!onlyCoral.checked);
 
 // ---------- drawing ----------
 function render() {
@@ -277,24 +277,19 @@ function showInfo(id, links, self, out) {
   const n = NODES[id], cell = isCell(id);
   const toCoral = links.filter(l => !isCell(out ? l.d : l.s));
   const toCells = links.filter(l => isCell(out ? l.d : l.s));
-  const sum = a => a.reduce((s, l) => s + l.p, 0);
   const top = links.slice().reverse().slice(0, 6);
   const maxP = top.length ? top[0].p : 1;
   const where = `${n.ll.lat.toFixed(2)}°N, ${n.ll.lng.toFixed(2)}°E`;
 
   let stats;
   if (cell) {
-    stats = `<dt>Source coral sites</dt><dd>${links.length}</dd>
-             <dt>Total probability from coral sites</dt><dd>${links.length ? fmtP(sum(links)) : '–'}</dd>`;
+    stats = `<dt>Source coral sites</dt><dd>${links.length}</dd>`;
   } else if (out) {
     stats = `<dt>Coral sites reached</dt><dd>${toCoral.length}</dd>
-             <dt>Probability to other coral sites</dt><dd>${toCoral.length ? fmtP(sum(toCoral)) : '–'}</dd>
-             ${state.showCells ? `<dt>Shallow areas reached</dt><dd>${toCells.length}</dd>
-             <dt>Probability to shallow areas</dt><dd>${toCells.length ? fmtP(sum(toCells)) : '–'}</dd>` : ''}
+             ${state.showCells ? `<dt>Shallow areas reached</dt><dd>${toCells.length}</dd>` : ''}
              <dt>Self-recruitment</dt><dd>${self ? fmtP(self.p) : '–'}</dd>`;
   } else {
     stats = `<dt>Source coral sites</dt><dd>${links.length}</dd>
-             <dt>Total probability from other sites</dt><dd>${links.length ? fmtP(sum(links)) : '–'}</dd>
              <dt>Self-recruitment</dt><dd>${self ? fmtP(self.p) : '–'}</dd>`;
   }
 
@@ -313,11 +308,10 @@ function showInfo(id, links, self, out) {
         ${nodeName(k)}<span class="bar" style="width:${Math.max(4, 60 * l.p / maxP)}px"></span>
         <span class="v">${fmtP(l.p)}</span></li>`;
     }).join('')}</ul>` : `<p class="hint">${empty}</p>`}
-    ${state.selected != null ? '<button class="clear">Clear selection</button>' : ''}`;
+`;
   info.querySelectorAll('.top li').forEach(li => li.onclick = () => {
     const k = +li.dataset.id; select(k); map.panTo(NODES[k].ll);
   });
-  const c = info.querySelector('.clear'); if (c) c.onclick = () => select(null);
 }
 
 function buildLegend() {

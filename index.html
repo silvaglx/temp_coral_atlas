@@ -23,10 +23,11 @@
       <button id="mode-in" role="radio" aria-checked="false">Larvae coming from</button>
     </div>
 
-    <div class="seg" role="radiogroup" aria-label="Areas shown">
-      <button id="show-coral" class="on" role="radio" aria-checked="true">Coral sites</button>
-      <button id="show-all" role="radio" aria-checked="false">+ Shallow areas</button>
-    </div>
+    <label class="switch-row">
+      <span>Show only coral sites</span>
+      <input type="checkbox" id="only-coral" role="switch" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
 
     <div id="info"></div>
 
