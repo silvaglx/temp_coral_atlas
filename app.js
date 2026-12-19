@@ -336,3 +336,12 @@ function updateToggle(id) {
 }
 toggle.onclick = () => { panel.classList.toggle('collapsed'); updateToggle(state.selected); };
 updateToggle(null);
+
+// ---------- welcome box (shown on every visit; close with the button, ×, Esc or a click outside) ----------
+const welcome = document.getElementById('welcome');
+const closeWelcome = () => { welcome.hidden = true; };
+document.getElementById('welcome-go').onclick = closeWelcome;
+welcome.querySelector('.welcome-x').onclick = closeWelcome;
+welcome.addEventListener('click', e => { if (e.target === welcome) closeWelcome(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWelcome(); });
+document.getElementById('welcome-open').onclick = e => { e.preventDefault(); welcome.hidden = false; };
