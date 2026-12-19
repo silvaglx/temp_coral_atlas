@@ -137,9 +137,9 @@ function init(geo, lk) {
     ? { paddingTopLeft: [20, 80], paddingBottomRight: [20, 80] }
     : { paddingTopLeft: [30, 90], paddingBottomRight: [320, 30] });
 
+  // default view includes the shallow areas ("Show only coral sites" off)
   const fromHash = parseInt((location.hash.match(/site=(\d+)/) || [])[1]);
-  if (NODES[fromHash]) select(fromHash);
-  else if (fromHash > N_CORAL) setShowCells(true).then(() => { if (NODES[fromHash]) select(fromHash); });
+  setShowCells(true).then(() => { if (NODES[fromHash]) select(fromHash); });
 }
 
 function loadCells() {
@@ -344,4 +344,3 @@ document.getElementById('welcome-go').onclick = closeWelcome;
 welcome.querySelector('.welcome-x').onclick = closeWelcome;
 welcome.addEventListener('click', e => { if (e.target === welcome) closeWelcome(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWelcome(); });
-document.getElementById('welcome-open').onclick = e => { e.preventDefault(); welcome.hidden = false; };
